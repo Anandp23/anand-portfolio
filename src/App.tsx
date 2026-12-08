@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./App.css";
 import profile from "./assets/profile.png";
@@ -129,8 +130,48 @@ const languages = [
 ];
 
 function App() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    const revealItems = document.querySelectorAll(
+      ".content-section .section-label, .content-section .section-title, .content-section .section-description, .stat-card, .skill-card, .experience-card, .project-card, .education-card, .language-card, .contact-links, .contact-details"
+    );
+    revealItems.forEach((item) => {
+      item.classList.add("reveal");
+      observer.observe(item);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <main>
+      <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} />
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
       <Navbar />
 
       {/* HERO */}
@@ -450,7 +491,7 @@ function App() {
       <footer className="footer">
         <div className="section-container footer-content">
           <a href="#home" className="logo">
-            Anand<span>.</span>
+            Anand P Sudhakar
           </a>
 
           <p>Designed & built by Anand P Sudhakar</p>
