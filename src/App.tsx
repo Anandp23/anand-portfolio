@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import "./App.css";
-import profile from "./assets/profile.png";
+import profile from "./assets/profile-cutout.png";
 
 const skills = [
   {
@@ -129,374 +129,353 @@ const languages = [
   ["Tamil", "Elementary Proficiency"],
 ];
 
+
+const roles = ["React Native Developer", "Mobile Engineer", "Fintech Apps", "iOS + Android"];
+
+function Marquee({ items, outline, reverse }: { items: string[]; outline?: boolean; reverse?: boolean }) {
+  const row = [...items, ...items];
+  return (
+    <div className={`marquee ${outline ? "outline" : ""} ${reverse ? "rev" : ""}`} aria-hidden="true">
+      <div className="track">
+        {row.concat(row).map((t, i) => (
+          <span key={i}>
+            {t}
+            <i>✦</i>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function App() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [open, setOpen] = useState(0);
 
   useEffect(() => {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            observer.unobserve(e.target);
           }
-        });
-      },
+        }),
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
-
-    const revealItems = document.querySelectorAll(
-      ".content-section .section-label, .content-section .section-title, .content-section .section-description, .stat-card, .skill-card, .experience-card, .project-card, .education-card, .language-card, .contact-links, .contact-details"
-    );
-    revealItems.forEach((item) => {
-      item.classList.add("reveal");
-      observer.observe(item);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      observer.disconnect();
-    };
+    document.querySelectorAll(".rv").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <main>
-      <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} />
-      <div className="ambient ambient-one" aria-hidden="true" />
-      <div className="ambient ambient-two" aria-hidden="true" />
+    <main id="top">
+      <div className="bg" aria-hidden="true">
+        <span className="orb o1" />
+        <span className="orb o2" />
+        <span className="orb o3" />
+        <span className="grid" />
+      </div>
       <Navbar />
 
       {/* HERO */}
-      <section className="hero section-container" id="home">
-        <div className="hero-content">
-          <div className="availability">
-            <span className="availability-dot" />
-            React Native Developer
-          </div>
-
-          <p className="intro-text">Hi, I'm Anand P Sudhakar 👋</p>
-
-          <h1>
-            Building mobile
-            <br />
-            experiences with
-            <br />
-            <span className="highlight">React Native.</span>
-          </h1>
-
-          <p className="hero-description">
-            React Native Mobile Application Developer with 3+ years of experience
-            building cross-platform Android and iOS applications across fintech
-            and e-commerce domains.
-          </p>
-
-          <div className="hero-buttons">
-            <a href="#projects" className="primary-button">
-              View My Projects ↗
-            </a>
-
-            <a href="#contact" className="secondary-button">
-              Contact Me
-            </a>
-          </div>
-
-          <div className="social-links">
-            <a href="mailto:anandpsudhakar05@gmail.com">Email ↗</a>
-            <a
-              href="https://www.linkedin.com/in/anandpsudhakar/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
+      <section className="hero">
+        <div className="status wrap">
+          <span>
+            <b className="dot" /> Open to work · React Native roles
+          </span>
+          <span>Kasaragod, Kerala · IST</span>
         </div>
 
-        <div className="hero-image-container">
-          <div className="image-glow" />
-
-          <div className="profile-card">
-            <img src={profile} alt="Anand P Sudhakar" />
-
-            <div className="profile-card-info">
-              <span className="profile-card-name">Anand P Sudhakar</span>
-              <span className="profile-card-role">
-                React Native Mobile Application Developer
-              </span>
+        <div className="stage">
+          <Marquee items={["Anand P Sudhakar"]} />
+          <div className="card-wrap">
+            <div className="portrait">
+              <img src={profile} alt="Anand P Sudhakar, React Native developer" />
+              <span className="note">me — probably fixing a build error</span>
+            </div>
+            <div className="badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+                </defs>
+                <text>
+                  <textPath href="#circ">OPEN TO WORK • OPEN TO WORK • OPEN TO WORK •</textPath>
+                </text>
+              </svg>
+              <b>✦</b>
             </div>
           </div>
+          <Marquee items={roles} outline reverse />
+        </div>
 
-          <div className="floating-card">
-            <span className="floating-icon">✦</span>
-            <div>
-              <strong>3+ Years</strong>
-              <p>Professional Experience</p>
-            </div>
-          </div>
-
-          <div className="tech-badge badge-react">
-            ⚛ React Native
-          </div>
-
-          <div className="tech-badge badge-typescript">
-            TS TypeScript
+        <div className="wrap hero-copy">
+          <p className="hi">
+            Hi, I'm Anand <span>👋</span>
+          </p>
+          <h1>
+            React Native Developer
+            <br />
+            building mobile apps that feel <em>effortless.</em>
+          </h1>
+          <p className="lead">
+            3+ years shipping cross-platform Android and iOS apps across{" "}
+            <b>fintech &amp; e-commerce</b> — from KYC onboarding to live investment platforms.
+          </p>
+          <div className="btns">
+            <a href="#work" className="btn primary">
+              See my work
+            </a>
+            <a href="#contact" className="btn ghost">
+              Get in touch
+            </a>
+            <a href="#about" className="scroll">
+              Scroll ↓
+            </a>
           </div>
         </div>
       </section>
 
-      {/* TECHNOLOGY STRIP */}
-      <section className="tech-stack">
-        <p>TECHNOLOGIES I WORK WITH</p>
+      {/* WORK */}
+      <section className="sec" id="work">
+        <div className="wrap">
+          <p className="eyebrow rv">Selected work</p>
+          <h2 className="rv">
+            {projects.length} apps across fintech &amp; e-commerce.
+          </h2>
+          <p className="sub rv">Hover a strip to open it.</p>
 
-        <div className="tech-list">
-          <span>React Native</span>
-          <span>JavaScript</span>
-          <span>TypeScript</span>
-          <span>Redux</span>
-          <span>Firebase</span>
-          <span>REST APIs</span>
+          <div className="reel rv">
+            {projects.map((p, i) => (
+              <article
+                key={p.name}
+                className={`strip ${open === i ? "open" : ""}`}
+                onMouseEnter={() => setOpen(i)}
+                onFocus={() => setOpen(i)}
+                onClick={() => setOpen(i)}
+                tabIndex={0}
+              >
+                <span className="no">0{i + 1}</span>
+                <h3 className="pj">{p.name}</h3>
+                <div className="body">
+                  <span className="status-pill">{p.status}</span>
+                  <p className="cat">{p.category}</p>
+                  <p>{p.description}</p>
+                  <ul>
+                    {p.features.slice(0, 4).map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                  <div className="chips">
+                    {p.tech.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ABOUT */}
-      <section className="content-section" id="about">
-        <div className="section-container">
-          <p className="section-label">ABOUT ME</p>
-          <h2 className="section-title">
-            Turning ideas into
-            <span className="highlight"> mobile experiences.</span>
-          </h2>
-
-          <p className="section-description">
-            I'm a React Native Mobile Application Developer with 3+ years of
-            experience building and maintaining Android and iOS applications
-            across fintech and e-commerce domains. I work with JavaScript,
-            TypeScript, React Native, Redux, Context API, REST APIs and Firebase.
-            My experience includes mutual fund investment workflows, secure KYC
-            onboarding, third-party SDK integration, application monitoring and
-            managing production releases on Google Play Store and Apple App Store.
-          </p>
-
-          <div className="about-stats">
-            <div className="stat-card">
-              <h3>3+</h3>
-              <p>Years of Experience</p>
-            </div>
-
-            <div className="stat-card">
-              <h3>4</h3>
-              <p>Project Experiences</p>
-            </div>
-
-            <div className="stat-card">
-              <h3>2</h3>
-              <p>Mobile Platforms</p>
-            </div>
+      <section className="sec band" id="about">
+        <div className="wrap about">
+          <div>
+            <p className="eyebrow rv">About</p>
+            <h2 className="rv">
+              I turn ideas into <em>mobile experiences.</em>
+            </h2>
+            <p className="rv para">
+              I'm a React Native developer with 3+ years of experience building and maintaining
+              Android and iOS applications across fintech and e-commerce. I work with JavaScript,
+              TypeScript, Redux, REST APIs and Firebase.
+            </p>
+            <p className="rv para">
+              My work spans mutual fund investment workflows, secure KYC onboarding, third-party
+              SDK integration, crash monitoring and managing production releases on Google Play
+              and the App Store.
+            </p>
           </div>
+
+          <aside className="pass rv" aria-label="Developer pass">
+    <div className="pass-top">
+      <span>DEV PASS</span>
+      <span>Since 2023</span>
+    </div>
+    <h3>Anand P Sudhakar</h3>
+    <dl>
+      <div>
+        <dt>Status</dt>
+        <dd>Open to work</dd>
+      </div>
+      <div>
+        <dt>Role</dt>
+        <dd>React Native</dd>
+      </div>
+      <div>
+        <dt>Experience</dt>
+        <dd>3+ years</dd>
+      </div>
+      <div>
+        <dt>Platforms</dt>
+        <dd>iOS · Android</dd>
+      </div>
+    </dl>
+    <div className="pass-langs">
+      <span>Languages</span>
+      <ul>
+        {languages.map(([l, p]) => (
+          <li key={l}>
+            <b>{l}</b>
+            <small>{p}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div className="pass-foot">
+      B.Tech EEE · LBS College of Engineering
+      <small>Kasaragod, Kerala</small>
+    </div>
+          </aside>
+        </div>
+
+        <div className="wrap stats">
+          {[
+            ["3+", "Years of experience"],
+            ["4", "Apps built"],
+            ["2", "Mobile platforms"],
+            ["2", "Store releases live"],
+          ].map(([n, l]) => (
+            <div key={l} className="stat rv">
+              <b>{n}</b>
+              <span>{l}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* SKILLS */}
-      <section className="content-section" id="skills">
-        <div className="section-container">
-          <p className="section-label">TECHNICAL SKILLS</p>
-          <h2 className="section-title">My tech stack</h2>
-          <p className="section-description">
-            Technologies, tools and engineering practices I use to build,
-            maintain and release mobile applications.
-          </p>
+      {/* SKILLS — ledger */}
+      <section className="sec" id="skills">
+        <div className="wrap">
+          <p className="eyebrow rv">Skills</p>
+          <h2 className="rv">The balance sheet.</h2>
+          <p className="sub rv">Everything I bring to a mobile team, itemised.</p>
 
-          <div className="skills-grid">
-            {skills.map((skill) => (
-              <article className="skill-card" key={skill.category}>
-                <h3>{skill.category}</h3>
-
-                <div className="skill-tags">
-                  {skill.items.map((item) => (
-                    <span key={item}>{item}</span>
+          <div className="ledger rv">
+            <div className="lhead">
+              <b>Assets</b>
+              <span>Technical skills</span>
+            </div>
+            {skills.map((s) => (
+              <div className="lrow" key={s.category}>
+                <h3>{s.category}</h3>
+                <div className="chips">
+                  {s.items.map((i) => (
+                    <span key={i}>{i}</span>
                   ))}
                 </div>
-              </article>
+              </div>
             ))}
+            <div className="total">
+              <b>Net position: one developer, ready to ship.</b>
+              <span className="stamp">Audited</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* EXPERIENCE */}
-      <section className="content-section" id="experience">
-        <div className="section-container">
-          <p className="section-label">PROFESSIONAL EXPERIENCE</p>
-          <h2 className="section-title">Where I've worked</h2>
+      <section className="sec band" id="experience">
+        <div className="wrap">
+          <p className="eyebrow rv">Experience</p>
+          <h2 className="rv">Where I've worked.</h2>
 
-          <article className="experience-card">
-            <div className="experience-header">
+          <div className="timeline">
+            <div className="tl rv">
+              <span className="when">Jan 2023 – Present</span>
               <div>
                 <h3>React Native Developer</h3>
-                <p className="company-name">Evoqins Pvt Ltd</p>
+                <p className="co">Evoqins Pvt Ltd</p>
+                <ul>
+                  {experienceHighlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
               </div>
-
-              <span className="experience-duration">
-                Jan 2023 – Present
-              </span>
             </div>
-
-            <ul className="experience-list">
-              {experienceHighlights.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      {/* PROJECTS */}
-      <section className="content-section" id="projects">
-        <div className="section-container">
-          <p className="section-label">FEATURED PROJECTS</p>
-          <h2 className="section-title">
-            Projects I've <span className="highlight">worked on.</span>
-          </h2>
-
-          <p className="section-description">
-            Mobile applications across fintech and e-commerce, from production
-            investment platforms to applications in development.
-          </p>
-
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.name}>
-                <div className="project-top">
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
-                  <span className="project-status">
-                    {project.status}
-                  </span>
-                </div>
-
-                <h3>{project.name}</h3>
-
-                <p className="project-description">
-                  {project.description}
-                </p>
-
-                <div className="project-features">
-                  {project.features.map((feature) => (
-                    <span key={feature}>✓ {feature}</span>
-                  ))}
-                </div>
-
-                <div className="project-tech">
-                  {project.tech.map((technology) => (
-                    <span key={technology}>{technology}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
 
       {/* EDUCATION */}
-      <section className="content-section" id="education">
-        <div className="section-container">
-          <p className="section-label">EDUCATION</p>
-          <h2 className="section-title">Academic background</h2>
+      <section className="sec" id="education">
+        <div className="wrap">
+          <p className="eyebrow rv">Education</p>
+          <h2 className="rv">Where I studied.</h2>
 
-          <div className="education-grid">
-            {education.map((item) => (
-              <article className="education-card" key={item.degree}>
-                <span className="education-duration">{item.duration}</span>
-                <h3>{item.degree}</h3>
-                <p>{item.institution}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LANGUAGES */}
-      <section className="content-section" id="languages">
-        <div className="section-container">
-          <p className="section-label">LANGUAGES</p>
-          <h2 className="section-title">Languages I speak</h2>
-
-          <div className="languages-grid">
-            {languages.map(([language, proficiency]) => (
-              <article className="language-card" key={language}>
-                <h3>{language}</h3>
-                <p>{proficiency}</p>
-              </article>
+          <div className="timeline">
+            {education.map((e) => (
+              <div className="tl rv" key={e.degree}>
+                <span className="when">{e.duration}</span>
+                <div>
+                  <h3>{e.degree}</h3>
+                  <p className="co">{e.institution}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CONTACT */}
-      <section className="content-section contact-section" id="contact">
-        <div className="section-container">
-          <p className="section-label">GET IN TOUCH</p>
-          <h2 className="section-title">
-            Let's build something
-            <span className="highlight"> great together.</span>
+      <section className="sec contact" id="contact">
+        <div className="wrap">
+          <p className="eyebrow rv">Contact</p>
+          <h2 className="big rv">
+            Got an app idea?
+            <br />
+            Let's make it <em>real.</em>
           </h2>
 
-          <p className="section-description">
-            Interested in working together or have an opportunity?
-            Feel free to reach out.
-          </p>
-
-          <div className="contact-links">
-            <a
-              className="primary-button"
-              href="mailto:anandpsudhakar05@gmail.com"
-            >
-              Send Me an Email ↗
+          <div className="cards">
+            <a className="cc rv" href="mailto:anandpsudhakar05@gmail.com">
+              <small>Email</small>
+              <b>anandpsudhakar05@gmail.com</b>
+              <span>↗</span>
             </a>
-
             <a
-              className="secondary-button"
-              href="https://www.linkedin.com/in/anand-p-sudhakar-558479267"
+              className="cc rv"
+              href="https://www.linkedin.com/in/anandpsudhakar/"
               target="_blank"
               rel="noreferrer"
             >
-              Connect on LinkedIn ↗
+              <small>LinkedIn</small>
+              <b>/in/anandpsudhakar</b>
+              <span>↗</span>
             </a>
-          </div>
-
-          <div className="contact-details">
-            <p>
-              <span>Email:</span> anandpsudhakar05@gmail.com
-            </p>
-            <p>
-              <span>Phone:</span> +91 8137875854
-            </p>
-            <p>
-              <span>Location:</span> Kasaragod, Kerala, India
-            </p>
+            <a className="cc rv" href="tel:+918137875854">
+              <small>Phone</small>
+              <b>+91 8137875854</b>
+              <span>↗</span>
+            </a>
+            <div className="cc rv static">
+              <small>Based in</small>
+              <b>Kasaragod, Kerala, India</b>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="footer">
-        <div className="section-container footer-content">
-          <a href="#home" className="logo">
-            Anand P Sudhakar
-          </a>
-
-          <p>Designed & built by Anand P Sudhakar</p>
-
-          <p>© {new Date().getFullYear()} All rights reserved.</p>
+      <footer className="foot">
+        <div className="wrap">
+          <svg className="wordmark" viewBox="0 0 1000 200" aria-hidden="true">
+            <text x="0" y="185" textLength="1000" lengthAdjust="spacingAndGlyphs">
+              ANAND
+            </text>
+          </svg>
+          <div className="foot-row">
+            <p>© {new Date().getFullYear()} Anand P Sudhakar · React Native developer, India</p>
+            <a href="#top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
     </main>

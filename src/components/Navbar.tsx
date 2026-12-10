@@ -1,92 +1,92 @@
-
 import { useEffect, useState } from "react";
+
+const navLinks = [
+  { name: "Work", href: "#work" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
+
+const Roll = ({ text }: { text: string }) => (
+  <span className="roll">
+    <span data-t={text}>{text}</span>
+  </span>
+);
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [active, setActive] = useState("");
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-  ];
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 24);
+      setHidden(y > last && y > 240);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const sections = navLinks
       .map(({ href }) => document.querySelector(href))
-      .filter(Boolean);
-
+      .filter((el): el is Element => Boolean(el));
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
+      (entries) =>
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-25% 0px -65% 0px" }
     );
-
-    sections.forEach((section) => observer.observe(section!));
-
+    sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
+    document.body.classList.toggle("lock", menuOpen);
+    return () => document.body.classList.remove("lock");
   }, [menuOpen]);
 
+  const close = () => setMenuOpen(false);
+
   return (
-    <header className="navbar-wrapper">
-      <nav className="navbar">
-        <a
-          href="#home"
-          className="logo"
-          onClick={() => setMenuOpen(false)}
-        >
-          Anand<span>.</span>
-        </a>
+    <header
+      className={`nav ${solid ? "solid" : ""} ${hidden && !menuOpen ? "hide" : ""}`}
+    >
+      <a href="#top" className="brand" onClick={close}>
+        Anand<i>.</i>
+      </a>
 
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={
-                active === link.href.slice(1) ? "active" : ""
-              }
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-        </div>
-
-        <a
-          href="#contact"
-          className="nav-button"
-          onClick={() => setMenuOpen(false)}
-        >
-          Let's Talk <span>↗</span>
-        </a>
-
-        <button
-          className={`menu-toggle ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+      <nav className={`links ${menuOpen ? "open" : ""}`}>
+        {navLinks.map((l) => (
+          <a
+            key={l.name}
+            href={l.href}
+            className={active === l.href.slice(1) ? "on" : ""}
+            onClick={close}
+          >
+            <Roll text={l.name} />
+          </a>
+        ))}
       </nav>
+
+      <a href="#contact" className="nav-cta" onClick={close}>
+        <Roll text="Let's talk ↗" />
+      </a>
+
+      <button
+        className={`burger ${menuOpen ? "open" : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+      >
+        <span />
+        <span />
+      </button>
     </header>
   );
 };
